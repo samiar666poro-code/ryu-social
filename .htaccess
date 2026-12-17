@@ -1,0 +1,38 @@
+Options -Indexes
+DirectoryIndex index.php
+ServerSignature Off
+
+<IfModule mod_mime.c>
+  AddType font/ttf .ttf
+</IfModule>
+<FilesMatch "(?i)(^\.|^(?:gifts\.json|db-config\.php|db-config\.example\.php|README\.md|CHANGELOG\.md|LICENSE|migrate-sqlite-to-mysql\.php|README\.txt|INSTALL-FA\.txt|INSTALL-MYSQL-FA\.txt|WEBPUSH-SETUP-FA\.txt|WEBPUSH-LICENSE\.txt|UPDATE-V4\.9\.18-FA\.txt|NGINX-SECURITY-SNIPPET\.conf|WebPush\.php|php\.ini|composer\.(?:json|lock))$|\.(?:sqlite|sqlite3|db|log|ini|bak|backup|sql|key|pem|env|dist|old|zip|tar|gz|7z|rar|conf|inc)$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "(?i)\.ttf$">
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header always set Cache-Control "no-cache, no-store, must-revalidate"
+  </Files>
+</IfModule>
+
